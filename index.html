@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthKey Feature Guide</title>
+<meta name="description" content="Feature guide for AuthKey: 2FA & Password Vault. 25 proposed new screens, each shown as a phone design beside what the user sees, the benefit for users, why it attracts and keeps users, the benefit for the business, where it lives in the app, proof and what to measure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly product guide, plain words, every claim backed or marked as unproven
+   IDEA: a spec book: each section is one new AuthKey screen with its story beside it
+   PICTURE: the new screen drawn in a phone frame, details as labelled panels next to it
+   COLOUR and TYPE: AuthKey's own white, blue #1A73E8, slate greys, Inter like the app
+   LAYOUT: cover with phones and totals, section links, then one screen per feature, phone left */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F172A);--card:light-dark(#F1F5F9,#1E293B);--sel:light-dark(#E8F0FE,#13284B);--ink:light-dark(#101828,#F1F5F9);--ink2:light-dark(#526075,#A3AEC0);--rule:light-dark(#E2E8F0,#2B3A52);--or:#1A73E8;--ord:light-dark(#1557B0,#7FB0FF);--frame:light-dark(#111827,#3B4659)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:15px;font-weight:700;letter-spacing:0}
+p{margin:0}ul{margin:0;padding-left:18px}li+li{margin-top:4px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.glow{background:radial-gradient(90% 60% at 50% -10%,light-dark(#DCE8FD,#132A52),transparent 70%)}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.lead{font-size:18px;color:var(--ink2);margin-top:14px;max-width:52ch}
+.totals{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.tot{background:var(--card);border-radius:18px;padding:14px 18px}
+.tot b{display:block;font-size:34px;font-weight:900;color:var(--or);line-height:1}.tot span{font-size:13px;color:var(--ink2)}
+.fan{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding-top:10px}
+.fan .phone{width:min(31%,200px)}.fan .phone:nth-child(2){width:min(36%,232px)}
+.phone{display:block;border:0;padding:7px;background:var(--frame);border-radius:30px;box-shadow:0 18px 40px rgba(15,23,42,.18);cursor:zoom-in;width:100%;font:inherit;text-align:left}
+.read{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:28px;font-size:14px;color:var(--ink2)}
+.read b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.scroll{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%}
+.scroll a,.chip{flex:none;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--card);border:0;cursor:pointer;font-family:inherit;min-height:40px;display:inline-flex;align-items:center}
+.scroll a:hover,.chip:hover{color:var(--ord)}
+.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.find{font:16px Inter,sans-serif;padding:9px 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);min-height:40px;width:200px}
+.find:focus-visible,.chip:focus-visible,.scroll a:focus-visible,.phone:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.theme{scroll-margin-top:70px}
+.theme>.wrap>header{padding:8px 0 4px}.theme>.wrap>header p{color:var(--ink2);margin-top:6px}
+.feat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:34px 0;border-top:1px solid var(--rule);scroll-margin-top:70px}
+.feat:first-of-type{border-top:0}
+.feat .phone{position:sticky;top:84px;align-self:start}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card)}
+.tag.p1{background:var(--or);color:#fff}.tag.p2{background:var(--sel);color:var(--ord)}.tag.n{background:var(--ink);color:var(--bg)}
+.sees{font-size:18px;margin-top:10px;max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.box{background:var(--card);border-radius:18px;padding:16px;font-size:15px}
+.box h3{margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.box.hot{background:var(--sel);box-shadow:inset 0 0 0 1.5px var(--or)}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;display:inline-grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.path div{padding:14px 16px;font-size:14px}.path div+div{border-left:1px solid var(--rule)}
+.k{display:block;font-size:12px;font-weight:700;color:var(--ord);margin-bottom:4px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.foot b{color:var(--ink)}
+.empty{padding:40px 0;color:var(--ink2);display:none}
+.end{background:var(--ink);color:var(--bg)}
+.end p{color:light-dark(#CBD5E1,#334155);margin-top:8px;max-width:70ch}
+dialog{border:0;padding:0;background:transparent;width:min(400px,92vw);max-width:none}dialog::backdrop{background:rgba(8,12,22,.78)}
+dialog .phone{cursor:default}
+.close{position:absolute;top:-6px;right:-6px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:900px){.cover{grid-template-columns:1fr}.trio,.foot{grid-template-columns:1fr}.path{grid-template-columns:1fr}.path div+div{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:700px){.bar{position:static}.feat{grid-template-columns:1fr}.feat .phone{position:static;width:min(240px,70%);margin:0 auto}.find{width:100%}}
+@media(prefers-reduced-motion:no-preference){.phone{transition:transform .18s}.feat .phone:hover,.fan .phone:hover{transform:translateY(-4px)}}
+
+/* ---------- Phone screen mockups (always the light app UI, sized to the phone width) ---------- */
+.scr{container-type:inline-size;aspect-ratio:360/790;background:#fff;border-radius:23px;overflow:hidden;color:#101828;position:relative;color-scheme:light}
+.si{font-size:3.9cqw;line-height:1.35;padding:7% 5.5% 0;display:flex;flex-direction:column;gap:.9em;height:100%}
+.si.dark{background:linear-gradient(160deg,#1E3A8A,#0F172A 70%);color:#fff}
+.tb{display:flex;align-items:center;gap:.4em;min-height:2.4em}
+.tb .bk{color:#1A73E8;font-size:1.6em;line-height:1;font-weight:500}
+.tb .tt{font-weight:700;font-size:1.25em}.tb.big .tt{font-size:1.75em;font-weight:800}
+.tb .act{margin-left:auto;width:2.3em;height:2.3em;border-radius:50%;background:#F1F5F9;color:#1A73E8;display:grid;place-items:center;font-weight:700}
+.sec{font-size:.78em;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.06em}
+.ring{display:flex;gap:1em;align-items:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:1.1em;padding:1em}
+.ring svg{width:5.6em;height:5.6em;flex:none}
+.ring b{font-size:1.1em;display:block}.ring span{font-size:.85em;color:#526075}
+.stat{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:1.1em;padding:1em;display:flex;flex-direction:column;gap:.5em}
+.stat b{font-size:1.9em;font-weight:800;line-height:1}.stat span{font-size:.85em;color:#526075}
+.pb{height:.5em;border-radius:1em;background:#E2E8F0;overflow:hidden}.pb i{display:block;height:100%;background:#1A73E8;border-radius:1em}
+.al{border-radius:1em;padding:.85em 1em;font-size:.88em}.al b{display:block;font-size:1.12em;margin-bottom:.2em}
+.al.red{background:#FEF2F2;color:#7F1D1D}.al.amber{background:#FFFBEB;color:#78350F}.al.green{background:#ECFDF5;color:#065F46}.al.blue{background:#EFF6FF;color:#1E3A8A}
+.lst{border:1px solid #E2E8F0;border-radius:1.1em;overflow:hidden}
+.rw{display:flex;align-items:center;gap:.75em;padding:.7em .85em}.rw+.rw{border-top:1px solid #E2E8F0}
+.av{width:2.5em;height:2.5em;border-radius:.75em;display:grid;place-items:center;color:#fff;font-weight:800;flex:none;font-size:.95em}
+.rw .tx{flex:1;display:flex;flex-direction:column}.rw .tx b{font-weight:600}.rw .tx span{font-size:.82em;color:#64748B}
+.pill{font-size:.8em;font-weight:700;padding:.45em .9em;border-radius:2em;background:#E8F0FE;color:#1A73E8;white-space:nowrap}
+.pill.solid{background:#1A73E8;color:#fff}.pill.red{background:#FEE2E2;color:#B91C1C}.pill.amber{background:#FEF3C7;color:#92400E}.pill.green{background:#D1FAE5;color:#047857}.pill.grey{background:#F1F5F9;color:#526075}
+.cd{border:1px solid #E2E8F0;border-radius:1.1em;padding:.9em 1em;display:flex;align-items:center;gap:.8em}
+.cd .tx{flex:1}.cd .tx span{font-size:.82em;color:#64748B;display:block}
+.cd .num{font-size:1.75em;font-weight:700;letter-spacing:.06em;color:#1A73E8;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd .nx{font-size:.8em;color:#64748B}
+.tm{width:2.2em;height:2.2em;flex:none}
+.tg{display:flex;align-items:center;gap:.7em;padding:.75em .9em}.tg+.tg{border-top:1px solid #E2E8F0}
+.tg .tx{flex:1;display:flex;flex-direction:column}.tg .tx span{font-size:.82em;color:#64748B}
+.sw{width:2.9em;height:1.75em;border-radius:1em;background:#CBD5E1;position:relative;flex:none}.sw::after{content:"";position:absolute;top:.15em;left:.15em;width:1.45em;height:1.45em;border-radius:50%;background:#fff}
+.sw.on{background:#1A73E8}.sw.on::after{left:auto;right:.15em}
+.st{display:flex;gap:.7em;align-items:flex-start;padding:.7em .9em}.st+.st{border-top:1px solid #E2E8F0}
+.st i{width:1.6em;height:1.6em;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8em;border:2px solid #CBD5E1;color:#64748B}
+.st.done i{background:#10B981;border-color:#10B981;color:#fff}.st.now i{border-color:#1A73E8;color:#1A73E8}.st.now{background:#F5F9FF}
+.st .tx{display:flex;flex-direction:column}.st .tx span{font-size:.82em;color:#64748B}
+.btn{border-radius:.95em;padding:.95em;text-align:center;font-weight:700;background:#1A73E8;color:#fff}
+.btn.sec{background:#fff;color:#526075;border:1px solid #E2E8F0}.btn.dark{background:#101828;color:#fff}
+.btn em{font-style:normal;font-size:.7em;background:#F59E0B;color:#101828;border-radius:.4em;padding:.15em .45em;margin-left:.4em;vertical-align:middle}
+.seg{display:flex;background:#F1F5F9;border-radius:.8em;padding:.25em;gap:.25em}.seg span{flex:1;text-align:center;padding:.5em 0;border-radius:.6em;font-size:.85em;color:#526075;font-weight:500}.seg span.on{background:#fff;color:#101828;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.1)}
+.nt{font-size:.82em;color:#64748B;text-align:center}
+.mt{margin-top:auto}
+.tabs{margin:auto -6.1% 0;border-top:1px solid #E2E8F0;display:flex;padding:.6em 0 1.6em;background:#fff}
+.tabs span{flex:1;text-align:center;font-size:.72em;color:#64748B;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:.2em}
+.tabs svg{width:1.7em;height:1.7em}
+.tabs span.on{color:#1A73E8;font-weight:800}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.wd{background:rgba(255,255,255,.94);color:#101828;border-radius:1.3em;padding:.9em;display:flex;flex-direction:column;gap:.45em;box-shadow:0 .5em 1.4em rgba(0,0,0,.25)}
+.wd.wide{grid-column:span 2}
+.wd .h{font-size:.72em;font-weight:700;color:#1A73E8;text-transform:uppercase;letter-spacing:.05em}
+.app{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;padding:0 .3em}
+.app i{aspect-ratio:1;border-radius:.9em;background:rgba(255,255,255,.22);display:block}
+.clock{text-align:center;font-weight:300;font-size:3.6em;line-height:1;margin-top:.3em}.date{text-align:center;font-size:.95em;opacity:.85}
+.web{border:1px solid #E2E8F0;border-radius:1em;padding:1em;display:flex;flex-direction:column;gap:.6em;background:#F8FAFC}
+.web .url{font-size:.78em;color:#64748B;text-align:center;background:#E2E8F0;border-radius:.6em;padding:.35em}
+.fld{border:1.5px solid #CBD5E1;border-radius:.6em;padding:.6em .7em;background:#fff;color:#94A3B8;font-size:.9em}.fld.on{border-color:#1A73E8;color:#101828}
+.kb{margin:auto -6.1% 0;background:#D1D5DB;padding:.6em .6em 2.2em}
+.qt{background:#fff;border-radius:.6em;padding:.6em;text-align:center;font-size:.9em;margin-bottom:.6em}.qt b{color:#1A73E8}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:.3em}.keys i{height:2.1em;background:#fff;border-radius:.35em;display:block}
+.watch{margin:1.2em auto 0;width:62%;aspect-ratio:41/50;background:#000;border-radius:2.2em;border:.5em solid #2B2B2E;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35em;box-shadow:0 1em 2em rgba(0,0,0,.3)}
+.watch b{font-size:2em;letter-spacing:.05em;color:#7FB0FF;font-variant-numeric:tabular-nums}.watch span{font-size:.8em;opacity:.8}
+.siri{background:rgba(255,255,255,.12);border-radius:1.2em;padding:1em;font-size:.95em}
+.orb{width:3.4em;height:3.4em;border-radius:50%;margin:0 auto;background:conic-gradient(#60A5FA,#A78BFA,#F472B6,#60A5FA);filter:blur(.08em)}
+.doc{background:#fff;border:1px solid #E2E8F0;border-radius:.6em;box-shadow:0 .5em 1.4em rgba(15,23,42,.12);padding:1.1em;display:flex;flex-direction:column;gap:.45em;font-size:.85em}
+.doc h4{margin:0;font-size:1.2em}.doc .ln{height:.55em;border-radius:1em;background:#E2E8F0}.doc .cds{display:grid;grid-template-columns:1fr 1fr;gap:.3em;font-family:ui-monospace,Menlo,monospace;font-size:.95em;color:#334155}
+.mono{font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<section class="band glow"><div class="wrap cover">
+  <div>
+    <p style="font-weight:700;color:var(--ord);margin-bottom:12px">AuthKey: 2FA &amp; Password Vault · feature guide · 9 Dec 2026 · design proposal</p>
+    <h1>25 new screens, and why each one makes AuthKey the app people trust</h1>
+    <p class="lead">Each section shows one new screen, drawn in today’s AuthKey style. Beside it: what the user sees, how it helps them, why it attracts and keeps users, what it does for the business, and where it fits in the app.</p>
+    <div class="totals">
+      <div class="tot"><b>25</b><span>new screens</span></div>
+      <div class="tot"><b id="tP1">–</b><span>P1 · build first</span></div>
+      <div class="tot"><b id="tFree">–</b><span>free for every user</span></div>
+      <div class="tot"><b>5</b><span>groups by user need</span></div>
+    </div>
+  </div>
+  <div class="fan" id="fan"></div>
+</div>
+<div class="wrap read"><b>How to read each section.</b> The blue panel, <b>Why it attracts users</b>, is the hook: the reason a person opens AuthKey again or picks it over another app. <b>Proof</b> is public evidence; where none exists we say so. <b>Measure</b> is the number that tells us it worked. Tap any phone to see it larger.</div>
+</section>
+
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <div class="scroll" id="links"></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap" id="chips">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="P1" aria-pressed="false">P1</button>
+    <button class="chip" type="button" data-f="pro" aria-pressed="false">Has PRO</button>
+  </div>
+  <input class="find" id="find" type="search" placeholder="Search features" aria-label="Search features">
+</div></nav>
+
+<main id="doc"></main>
+<p class="empty band" id="empty">No feature matches. Clear the search or pick All.</p>
+
+<section class="band end"><div class="wrap">
+  <h2>What this adds up to</h2>
+  <p>P1 screens turn AuthKey from a place that only stores codes into one that tells people what to fix, and they make sure nobody gets locked out. P2 screens put codes on the Lock Screen, Watch and in AutoFill, and give clear reasons to pay. Growth screens use good timing, the App Store and World Password Day to bring in and win back users. No code has changed for these designs. Dev days are rough estimates for one iOS developer.</p>
+</div></section>
+
+<dialog id="lb" aria-label="Screen preview"><div style="position:relative"><button class="close" type="button" aria-label="Close">×</button><div class="phone" id="lbPhone"></div></div></dialog>
+
+<script>
+{
+/* ---------- Feature data ---------- */
+const S={
+"1":{"t":"Security tab & score","plan":"Free","p":"P1","days":5,"what":"A third tab shows one score from 0 to 100 and a short, ranked to-do list: leaked, reused and weak passwords, sites missing 2FA, and backup or lock problems.","ev":"1Password Watchtower, Proton Pass Monitor and Bitwarden reports all lead with a health view. No authenticator-first app has one.","like":"1Password, Dashlane","w":"New bottom tab: Codes · Passwords · Security","h":"Tap the Security tab; a red badge shows how many issue groups are open.","c":"New tab. Today the tab bar has only Codes and Passwords, and health signals are hidden across screens.","dev":"Score is worked out on the phone from data the app already has. Plan and engine are ready (M1)."},
+"2":{"t":"Password health","plan":"Free","p":"P1","days":4,"what":"Lists reused, weak and old passwords, groups the ones that share a password, and shows how much the score rises once they are fixed.","ev":"Apple Passwords already flags reused, weak and leaked passwords, so iPhone users expect this list.","like":"Apple Passwords, Bitwarden","w":"Security tab › Password health","h":"Tap “Reused” or “Weak” on the Security tab.","c":"Today each password shows a strength bar only inside its own detail screen.","dev":"Uses the existing PasswordStrength.evaluate. Compares hashes, never stores plaintext in the report."},
+"3":{"t":"2FA coverage","plan":"Free","p":"P1","days":5,"what":"Finds saved logins whose site supports authenticator codes but has no code in AuthKey yet, with a Set up button that opens the scanner.","ev":"1Password (“Inactive 2FA”), Bitwarden and Proton Pass all flag logins that are missing 2FA.","like":"1Password, Proton Pass","w":"Security tab › 2FA not set up","h":"Tap “2FA not set up” on the Security tab.","c":"New. Only AuthKey can do this because it holds both the passwords and the codes.","dev":"Matches by website domain against a bundled list of 75+ services. Fully offline."},
+"4":{"t":"Guided fix","plan":"Free · Fix all PRO","p":"P1","days":4,"what":"Three steps per problem: generate a strong password, open the site’s settings, save the new one. The score updates straight away.","ev":"No public data. We will measure how many fixes are started and finished.","like":"Dashlane, 1Password","w":"Any issue row › Fix","h":"Tap Fix or Change on any issue.","c":"New. Today users must find the right password, edit it and generate one by hand.","dev":"Reuses PasswordGenerator, ClipboardManager auto-clear and PasswordService.update. “Fix all” is PRO."},
+"5":{"t":"Breach check","plan":"Free","p":"P2","days":4,"what":"Checks saved passwords against known data leaks, then shows which ones appeared and how often. Only a short hash prefix leaves the phone.","ev":"Have I Been Pwned’s Pwned Passwords range API uses k-anonymity (a 5-character hash prefix) and is free to use.","like":"Apple Passwords, 1Password","w":"Security tab › Leaked password","h":"Tap “Scan” on the Security tab; the user starts every scan.","c":"New. First feature that uses the network for security data.","dev":"Update the privacy manifest and App Privacy answers before shipping."},
+"6":{"t":"Email breach alerts","plan":"Premium (PRO)","p":"P2","days":10,"what":"Watches up to 5 email addresses and sends an alert when one shows up in a new breach, with the sites to fix first.","ev":"Breach monitoring is a paid feature in Proton Pass and RoboForm (2026 reviews).","like":"Proton Pass, Dashlane","w":"Security tab › Breach check › Watch my emails","h":"Tap “Watch my email addresses” and verify each email.","c":"New. Needs a small server and a paid breach-data service.","dev":"Verify each email before watching it. Never watch addresses the user can’t prove they own."},
+"7":{"t":"AutoFill codes","plan":"Free","p":"P1","days":10,"what":"When a site asks for a 6-digit code, AuthKey’s code appears above the keyboard. One tap fills it in, so there’s no switching apps.","ev":"Since iOS 18, apps that provide passwords can also fill one-time codes through AutoFill.","like":"Apple Passwords, 1Password","w":"iPhone keyboard (QuickType bar) in Safari and apps","h":"Turn on once in Settings › General › AutoFill & Passwords › AuthKey.","c":"New. Today users open AuthKey, copy the code, switch back and paste.","dev":"Needs a credential-provider extension and a shared Keychain group. Face ID before filling."},
+"8":{"t":"Widgets","plan":"Free","p":"P2","days":6,"what":"Home Screen widget with favourite accounts. A tap opens that code behind Face ID. A Lock Screen widget shows the security score only.","ev":"Interactive widgets need iOS 17; Lock Screen widgets need iOS 16.","like":"2FAS, Streaks","w":"iPhone Home Screen & Lock Screen","h":"User adds the widget; a “Show me how” card in the app explains it.","c":"New. Codes are never shown on the widget, so nothing leaks from a locked phone.","dev":"Needs an App Group to share account names and the score, never secrets."},
+"9":{"t":"Siri, Control Centre & Spotlight","plan":"Free","p":"P2","days":5,"what":"“Hey Siri, show my GitHub code”, a Control Centre button that opens the scanner, and accounts in Spotlight search.","ev":"App Intents power Siri, Spotlight and Shortcuts. Control Centre buttons need iOS 18.","like":"Apple Passwords","w":"Siri, Control Centre, Action button, Spotlight","h":"User says the phrase or taps the control.","c":"New. Always opens AuthKey behind Face ID. Siri never reads a code aloud.","dev":"One set of App Intents serves Siri, Spotlight, widgets and controls."},
+"10":{"t":"Apple Watch codes","plan":"Premium (PRO)","p":"P2","days":10,"what":"Favourite codes on the wrist with the countdown, for when the phone is in another room.","ev":"No public data. Check how many users own a Watch before building.","like":"Authy (past), 2FAS","w":"Apple Watch app","h":"Turn on per account: “Show on Apple Watch”.","c":"New. Only accounts the user picks are sent to the Watch.","dev":"Watch has its own Keychain; sync only chosen secrets over WatchConnectivity."},
+"11":{"t":"Next code & smart copy","plan":"Free","p":"P1","days":2,"what":"When fewer than 5 seconds are left, the next code shows underneath and a tap copies the next one, so it doesn’t expire while you type.","ev":"A frequent complaint in authenticator reviews: the code changes mid-typing. No public data.","like":"Aegis, 2FAS","w":"Codes tab › every account card","h":"Shows by itself in the last seconds of each code.","c":"Today the countdown turns red, and a code copied too late fails.","dev":"TOTPGenerator already takes a date. Pass now + period for the next code."},
+"12":{"t":"Recovery codes","plan":"Free","p":"P1","days":5,"what":"Store each site’s one-time backup codes next to its 2FA account, mark them as used, and see which accounts have none.","ev":"Google, GitHub and most big sites give backup codes when 2FA is turned on, and users need somewhere safe to keep them.","like":"Bitwarden, 1Password","w":"Account detail › Recovery codes","h":"Prompted right after adding a code; also in account detail.","c":"New. Today users keep these in screenshots or notes.","dev":"Encrypted in the Keychain like secrets. Included in backups and cloud sync."},
+"13":{"t":"Backup reminders","plan":"Free","p":"P1","days":3,"what":"A gentle reminder when the last backup is over 30 days old or when 5 new accounts were added since, with one-tap backup.","ev":"Google Authenticator added Google-account sync in 2023 after users lost codes along with lost phones.","like":"Google Authenticator","w":"Codes tab banner + notification","h":"Banner on Codes; notification if notifications are on.","c":"Today backup lives only in the side menu, and the app doesn’t track when it last ran.","dev":"Uses the new lastBackupDate (added in M1). Max one reminder a week."},
+"14":{"t":"Emergency kit","plan":"Premium (PRO)","p":"P2","days":5,"what":"A printable PDF with how to restore, the backup password hint, and recovery codes, to keep in a drawer or safe.","ev":"1Password ships a printable Emergency Kit for the same reason.","like":"1Password","w":"Side menu › Protect Authenticator › Emergency kit","h":"Offered after the first backup; also in the side menu.","c":"New. Today there is no offline way to recover.","dev":"Made on the phone with PDFKit. Never saved or uploaded by the app."},
+"15":{"t":"Lost phone plan","plan":"Free","p":"P2","days":3,"what":"A short checklist for a lost or new phone: restore from cloud, use recovery codes, revoke sessions on key sites.","ev":"No public data. Should reduce lockout support emails.","like":"Apple Support guides","w":"Side menu › Help › “I lost my phone”","h":"Help screen, and the first screen after a fresh install that finds a cloud backup.","c":"New. Today Help has FAQs only.","dev":"Content only, plus deep links into existing Restore and Cloud Sync screens."},
+"16":{"t":"Clock check","plan":"Free","p":"P2","days":2,"what":"If codes keep failing, AuthKey checks the phone’s clock and explains how to fix it.","ev":"Time-based codes depend on the device clock (RFC 6238). A clock off by 30+ seconds can give wrong codes.","like":"Google Authenticator (Android)","w":"Help › Codes don’t work",
+"h":"From Help, or after the user taps “Code didn’t work”.","c":"New troubleshooting tool.","dev":"Compare with a server time header. Never changes the clock itself."},
+"17":{"t":"Import from other apps","plan":"Free","p":"P1","days":8,"what":"Move codes in from 2FAS, Aegis or Bitwarden export files, alongside the existing Google Authenticator transfer.","ev":"2FAS, Aegis and Bitwarden all export to documented files.","like":"2FAS, Ente Auth","w":"Side menu › Transfer accounts › Import from file","h":"Choose the app, pick the export file.","c":"Today only Google Authenticator QR transfer and AuthKey backups import.","dev":"Parsers for each JSON format. Respect the free 10-account limit with a clear paywall."},
+"18":{"t":"Folders & tags","plan":"Free","p":"P2","days":4,"what":"Group codes and passwords as Work, Personal, Finance, with a filter row on top.","ev":"Aegis and 2FAS both offer groups; users with 20+ accounts ask for them.","like":"Aegis, 2FAS","w":"Codes tab › filter chips","h":"Long-press an account › Move to folder.","c":"Today the list is sorted only (Custom, A–Z, Recent).","dev":"Passwords already have categories; reuse the same chip style."},
+"19":{"t":"Activity log","plan":"Free 7 days · PRO history","p":"P2","days":4,"what":"A private log on the phone: accounts added or deleted, exports, failed unlocks, passwords changed.","ev":"No public consumer data. We will measure views after a security event.","like":"1Password, Bitwarden","w":"Security tab › Activity","h":"Tap Activity on the Security tab.","c":"New. Nothing is logged today.","dev":"Stored only on the phone, never sent to analytics. PRO keeps full history and export."},
+"20":{"t":"Secure notes & cards","plan":"Premium (PRO)","p":"P2","days":8,"what":"Store Wi-Fi passwords, card details and private notes in the same encrypted vault.","ev":"1Password, Bitwarden and Proton Pass all store notes and cards; it’s the top ask after passwords.","like":"Bitwarden, Proton Pass","w":"Passwords tab › new types","h":"Tap + in Passwords › choose Note, Card or Wi-Fi.","c":"Today Passwords holds logins only.","dev":"New item types in SecurePasswordStore. Mask card numbers in lists."},
+"21":{"t":"Passkeys","plan":"Premium (PRO)","p":"P2","days":20,"what":"Save and use passkeys, so sign-in needs no password and no code.","ev":"iOS supports third-party passkey providers since iOS 17.","like":"1Password, Bitwarden","w":"Passwords tab + iPhone AutoFill","h":"Same AutoFill switch as AutoFill codes.","c":"New. Builds on the AutoFill extension.","dev":"Big build. Ship after AutoFill codes and reuse that extension."},
+"22":{"t":"Value-moment paywall","plan":"—","p":"P1","days":3,"what":"Pro is offered right after a win: the first fix, the 10th account, or a finished backup, with the trial clearly explained.","ev":"No public data for AuthKey. A/B test against today’s onboarding paywall.","like":"Duolingo, Fitbod","w":"Pop-up after a success","h":"Once, after the first fix or on hitting the free limit.","c":"Today the paywall shows during onboarding and at the limit.","dev":"Prices always from StoreKit. Never block a fix behind the paywall."},
+"23":{"t":"Rating moment","plan":"Free","p":"P1","days":1,"what":"Apple’s own rating window after a happy moment: first backup done or first security fix, never after an ad.","ev":"Apple shows the rating prompt at most 3 times in 365 days.","like":"Leap, Duolingo","w":"After a success toast","h":"After the first fix or first backup.","c":"Today “Rate Authenticator” is only a row in the side menu.","dev":"Never during code copy, after an ad or on the paywall."},
+"24":{"t":"Win-back offer","plan":"—","p":"P2","days":2,"what":"People who cancelled Pro see a returning-member price and what they’ll lose: cloud sync and unlimited accounts.","ev":"Apple supports win-back offers from iOS 18.","like":"Apple App Store","w":"Premium screen for past subscribers","h":"When a past subscriber opens the app.","c":"New. Their saved accounts and a returning price.","dev":"Set up in App Store Connect. Apple can show it automatically."},
+"25":{"t":"World Password Day check-up","plan":"Free","p":"P2","days":3,"what":"A yearly 7-day “security check-up” challenge around World Password Day, shown on the App Store as an In-App Event.","ev":"World Password Day is the first Thursday of May. App Store In-App Events show on the product page and in search.","like":"Apple Fitness challenges","w":"Security tab › event banner","h":"Banner from late April; App Store event too.","c":"New. One fix a day for 7 days.","dev":"Next date: Thursday 6 May 2027. Submit the event about 2 weeks before."}
+};
+const X={
+1:{b:["One number shows how safe the accounts are","A short list of what to fix first"],a:"A score creates a reason to come back: people want to see it go up, and the badge pulls them in when something new needs attention.",z:"Turns a utility opened only for codes into an app opened for its own sake, with new Pro hooks.",m:"Security tab opens per week; D30 retention of users who fix 1+ issue"},
+2:{b:["See every reused or weak password at once","Know which fix matters most"],a:"Seeing “3 sites share one password” is a small shock that makes people act, and then come back to finish.",z:"Users who fix issues trust the app and stay.",m:"Passwords changed from this screen"},
+3:{b:["Find accounts that could be much safer","Set up 2FA in a minute"],a:"It is unique: no plain authenticator can tell you which logins still need 2FA.",z:"Every new code added makes AuthKey harder to leave and pushes towards the free limit.",m:"2FA accounts added from this screen"},
+4:{b:["No hunting through settings","A strong password made and copied for you"],a:"Fixing feels quick and rewarding: the score jumps right away.",z:"More fixes, happier users, and “Fix all” is a clear reason to pay.",m:"Fixes started vs finished; Fix all upgrades"},
+5:{b:["Know if a password is already public","Passwords never leave the phone"],a:"“Your password was in 2,841 leaks” is the most convincing reason to change it.",z:"A headline feature for the App Store page and reviews.",m:"Scans run; leaked passwords changed"},
+6:{b:["Hear about a breach before attackers act","Know which sites to fix"],a:"Peace of mind that keeps working in the background, even when the app is closed.",z:"A strong ongoing reason to keep paying for Pro.",m:"Emails watched; PRO conversion from this screen"},
+7:{b:["Codes fill in with one tap","No app switching or copying"],a:"Once codes fill themselves, going back to any other authenticator feels slow.",z:"Biggest everyday reason to keep AuthKey as the main app.",m:"Codes filled per user per week; D30 retention of AutoFill users"},
+8:{b:["Favourite accounts one tap away","Score visible without opening the app"],a:"Every unlock is a quiet reminder that AuthKey is there and keeping things safe.",z:"More daily opens without any notification.",m:"Opens from widgets"},
+9:{b:["Ask Siri for a code","Scan a new QR from Control Centre"],a:"The less effort it takes, the more natural it feels to use AuthKey for every account.",z:"More daily use; the same code serves widgets too.",m:"Opens from Siri, Spotlight and controls"},
+10:{b:["Codes on the wrist","Phone can stay in the other room"],a:"Watch owners expect it, and it feels complete and premium.",z:"Clear Pro value for Watch owners.",m:"Watch installs; PRO conversion of Watch owners"},
+11:{b:["No more expired codes mid-typing","Copy the next code early"],a:"A small fix to the most annoying moment in any authenticator, and people notice it straight away.",z:"Fewer failed sign-ins and fewer 1-star reviews.",m:"Next-code copies; review mentions of expired codes"},
+12:{b:["Backup codes safe and findable","Know which accounts have none"],a:"Losing access is the biggest fear with 2FA. Keeping the backup codes here removes it.",z:"Fewer lockouts, fewer support emails, and more reasons not to leave.",m:"Accounts with recovery codes saved"},
+13:{b:["Never forget to back up","One tap from the reminder"],a:"People feel looked after, not nagged: one calm reminder at the right time.",z:"Fewer lost-phone disasters that end in angry reviews.",m:"Backups made from reminders; share with backup under 30 days"},
+14:{b:["A paper plan if everything else fails","Simple steps anyone in the family can follow"],a:"It gives total peace of mind and is easy to explain to a friend.",z:"A tangible Pro feature that’s easy to show in screenshots.",m:"Kits created; PRO conversion from this screen"},
+15:{b:["Calm steps when the phone is gone","Links straight to restore"],a:"Helping in the worst moment earns loyalty for years.",z:"Fewer lockout emails and refund requests.",m:"Checklist opens; restores started"},
+16:{b:["Codes that fail get explained","Fix in one step"],a:"Turns “this app is broken” into “this app helped me”.",z:"Fewer wrong-code complaints and 1-star reviews.",m:"Clock problems found; review mentions of wrong codes"},
+17:{b:["Switch apps without re-scanning every QR","Keep every account"],a:"The hardest part of switching becomes a 30-second job.",z:"Wins users from other authenticators directly.",m:"Imports per source app; accounts imported"},
+18:{b:["Find codes faster","Keep work and personal apart"],a:"Power users with many accounts feel the app grows with them.",z:"Keeps heavy users, who are the most likely to pay.",m:"Users with 2+ folders"},
+19:{b:["See exactly what happened and when","Spot something odd quickly"],a:"Transparency builds trust: the app shows its own activity openly.",z:"Trust signal for reviews; full history is Pro.",m:"Log views; PRO history upgrades"},
+20:{b:["Wi-Fi, cards and notes in one safe place","Same Face ID lock"],a:"One app for everything private, so there’s no need for a second vault.",z:"Strong Pro feature and a step towards a full vault.",m:"Notes and cards saved; PRO conversion"},
+21:{b:["Sign in with Face ID, no password","Works with sites that support passkeys"],a:"It feels like the future of sign-in, and it lives in the same app.",z:"Keeps AuthKey relevant as passwords fade.",m:"Passkeys saved and used"},
+22:{b:["Offer comes when Pro makes sense","Clear price and trial"],a:"People buy when they have just felt the value, not on the first screen.",z:"More trials and fewer refunds.",m:"Offer conversion; trial-to-paid; refund rate"},
+23:{b:["Asked only at a good moment","Never interrupts"],a:"People asked after a win leave better ratings.",z:"More and better ratings lift ranking and installs.",m:"Ratings count; average stars"},
+24:{b:["Their accounts are kept","A returning-member price"],a:"Their own vault is the pitch: losing cloud sync matters to them.",z:"Bringing back past payers costs less than finding new ones.",m:"Win-back offers redeemed"},
+25:{b:["A simple 7-day check-up","One small fix a day"],a:"A yearly moment people hear about in the news, and the App Store event brings in new users from search.",z:"Spring installs and App Store visibility.",m:"Event page views; joins; finishers"}};
+const T=[
+ {id:"security",t:"Fix weak spots",d:"The new Security tab",n:[1,2,3,4,5,6]},
+ {id:"everywhere",t:"Codes where you need them",d:"Visible outside the app",n:[7,11,8,9,10]},
+ {id:"recovery",t:"Never get locked out",d:"Recovery without panic",n:[12,13,14,15,16]},
+ {id:"everyday",t:"Easier every day",d:"Switching in, staying organised",n:[17,18,19,20,21]},
+ {id:"growth",t:"Launch & growth",d:"Good timing and clear Premium",n:[22,23,24,25]}];
+
+/* ---------- Phone screens ---------- */
+const C={gh:"#24292F",g:"#4285F4",db:"#0061FE",dc:"#5865F2",pp:"#003087",z:"#2D8CFF",nf:"#E50914",sp:"#1DB954",am:"#232F3E",ms:"#00A4EF",cb:"#0052FF",bl:"#1A73E8"};
+const ICO={codes:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',pw:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',sec:'<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/>'};
+const ringSvg=(v,col="#1A73E8")=>`<svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#E2E8F0" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(v/100*276.5).toFixed(0)} 277" transform="rotate(-90 52 52)"/><text x="52" y="60" text-anchor="middle" font-size="28" font-weight="800" fill="#101828" font-family="Inter,sans-serif">${v}</text></svg>`;
+const timer=(f,col="#1A73E8")=>`<svg class="tm" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${(f*94).toFixed(0)} 95" transform="rotate(-90 18 18)"/></svg>`;
+const av=(l,c)=>`<span class="av" style="background:${C[c]||c}">${l}</span>`;
+const B={
+ top:(t,o={})=>`<div class="tb ${o.big?"big":""}">${o.big?"":`<span class="bk">‹</span>`}<span class="tt">${t}</span>${o.act?`<span class="act">${o.act}</span>`:""}</div>`,
+ sec:t=>`<div class="sec">${t}</div>`,
+ ring:(v,h,t)=>`<div class="ring">${ringSvg(v)}<div><b>${h}</b><span>${t}</span></div></div>`,
+ stat:(big,t,pct)=>`<div class="stat"><b>${big}</b><span>${t}</span>${pct!=null?`<div class="pb"><i style="width:${pct}%"></i></div>`:""}</div>`,
+ al:(tone,h,t)=>`<div class="al ${tone}"><b>${h}</b>${t}</div>`,
+ rows:r=>`<div class="lst">${r.map(([l,c,t,s,p,pc])=>`<div class="rw">${l?av(l,c):""}<span class="tx"><b>${t}</b>${s?`<span>${s}</span>`:""}</span>${p?`<span class="pill ${pc||""}">${p}</span>`:""}</div>`).join("")}</div>`,
+ code:(l,c,name,acc,num,f,next)=>`<div class="cd">${av(l,c)}<div class="tx"><span>${name} · ${acc}</span><div class="num" style="${f<.2?"color:#DC2626":""}">${num}</div>${next?`<div class="nx">Next: <b>${next}</b> · tap to copy next</div>`:""}</div>${timer(f,f<.2?"#DC2626":"#1A73E8")}</div>`,
+ tg:r=>`<div class="lst">${r.map(([t,s,on])=>`<div class="tg"><span class="tx"><b>${t}</b>${s?`<span>${s}</span>`:""}</span><span class="sw ${on?"on":""}"></span></div>`).join("")}</div>`,
+ st:r=>`<div class="lst">${r.map(([k,t,s],i)=>`<div class="st ${k}"><i>${k==="done"?"✓":i+1}</i><span class="tx"><b>${t}</b>${s?`<span>${s}</span>`:""}</span></div>`).join("")}</div>`,
+ btn:(t,k="",pro)=>`<div class="btn ${k}">${t}${pro?"<em>PRO</em>":""}</div>`,
+ seg:(a,on=0)=>`<div class="seg">${a.map((s,i)=>`<span class="${i===on?"on":""}">${s}</span>`).join("")}</div>`,
+ nt:t=>`<div class="nt">${t}</div>`,
+ mt:()=>`<div class="mt"></div>`,
+ tabs:on=>`<div class="tabs">${[["Codes","codes"],["Passwords","pw"],["Security","sec"]].map(([t,i],k)=>`<span class="${k===on?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[i]}</svg>${t}</span>`).join("")}</div>`,
+ raw:h=>h
+};
+const SCR={
+1:{b:[["top","Security",{big:1,act:"↻"}],["ring",72,"Good, with 4 fixes","Fix the leaked password first: about +12 points."],["sec","To fix · most urgent first"],["rows",[["!","#DC2626","Leaked password","Found in a known breach","1","red"],["⧉","#B45309","Reused passwords","Same password on 3 sites","3","amber"],["＋","bl","2FA not set up","Sites that support it","4"],["⟳","#64748B","Backup","Last one 41 days ago","Back up","grey"]]],["tabs",2]]},
+2:{b:[["top","Password health"],["seg",["Reused · 3","Weak · 2","Old · 5"]],["al","amber","One leak opens 3 accounts","Give each site its own password."],["rows",[["N","nf","Netflix","alex@mail.com · 2FA on","Change"],["S","sp","Spotify","alex@mail.com","Change"],["A","am","Amazon","alex@mail.com · 2FA on","Change"]]],["stat","58% → 81%","Vault health after these fixes",81],["mt"],["btn","Fix all 3 with generator","",1]]},
+3:{b:[["top","2FA coverage"],["stat","8 of 12","logins have 2FA",67],["rows",[["D","db","Dropbox","alex@mail.com","Set up","solid"],["D","dc","Discord","alex_g","Set up","solid"],["P","pp","PayPal","alex@mail.com","Set up","solid"],["G","gh","GitHub","alexdev","Set up","solid"]]],["sec","How it works"],["st",[["","Open the site’s security page"],["","Scan its QR code here"],["","Save its recovery codes"]]],["mt"],["btn","Hide sites I don’t use","sec"]]},
+4:{b:[["raw",`<div class="tb"><span class="bk" style="font-size:1em">Cancel</span><span class="tt" style="margin-left:auto;font-size:.85em;color:#64748B">Step 2 of 3</span></div>`],["rows",[["Z","z","Secure Zoom","Leaked password · alex@mail.com"]]],["st",[["done","New password made","k7#Vq-29mLx!pRw4 · Very strong"],["now","Change it on zoom.us","Copied; clipboard clears in 60 s"],["","Save it here","Score 72 → 84"]]],["btn","Open Zoom password settings ↗"],["al","green","+12 points when done","Your score rises from 72 to 84."],["mt"],["btn","I changed it. Save"],["nt","Remind me tomorrow"]]},
+5:{b:[["top","Breach check"],["al","red","1 password found in a leak","Scanned 12 passwords · today 09:41"],["rows",[["Z","z","Zoom","Seen in 2,841 leaks","Fix","red"]]],["rows",[["✓","#10B981","11 passwords","Not found in known leaks"]]],["al","blue","Your passwords stay on this phone","Only the first 5 characters of each hash are sent."],["mt"],["btn","Scan again"]]},
+6:{b:[["top","Email alerts"],["rows",[["@","bl","alex@mail.com","Watching · checked today","OK","green"],["@","#DC2626","alex.old@mail.com","Found in 2 new breaches","2","red"]]],["al","red","Shopify forum breach · 2 Dec","Email and hashed passwords exposed. Change your Shopify password."],["tg",[["Alert me about new breaches","Push notification",1]]],["mt"],["btn","Add email address","sec"],["btn","Watch up to 5 emails","dark",1]]},
+7:{b:[["raw",`<div class="web"><div class="url">🔒 github.com</div><b>Two-factor authentication</b><span style="font-size:.85em;color:#526075">Enter the code from your authenticator app.</span><div class="fld on">Authentication code ▌</div><div class="btn" style="padding:.7em">Verify</div></div>`],["nt","Code is ready above the keyboard"],["raw",`<div class="kb"><div class="qt">From AuthKey · <b>GitHub 482 913</b></div><div class="keys">${"<i></i>".repeat(30)}</div></div>`]]},
+8:{dark:1,b:[["raw",`<div class="clock">9:41</div><div class="date">Wednesday 9 December</div>`],["raw",`<div class="wg"><div class="wd wide"><span class="h">AuthKey · Favourites</span><div style="display:flex;gap:.6em">${av("G","g")}${av("G","gh")}${av("M","ms")}${av("C","cb")}</div><span style="font-size:.8em;color:#526075">Tap to open the code with Face ID</span></div><div class="wd"><span class="h">Security</span>${ringSvg(84)}</div><div class="wd"><span class="h">Backup</span><b style="font-size:1.2em">3 days ago</b><span style="font-size:.8em;color:#047857">All good</span></div></div>`],["raw",`<div class="app" style="margin-top:.5em">${"<i></i>".repeat(8)}</div>`]]},
+9:{dark:1,b:[["raw",`<div class="clock" style="font-size:2.6em;margin-top:.8em">“Show my GitHub code”</div>`],["raw",`<div class="orb" style="margin-top:1em"></div>`],["raw",`<div class="siri">Opening <b>GitHub</b> in AuthKey. Face ID needed.</div>`],["raw",`<div class="wg" style="margin-top:.5em"><div class="wd"><span class="h">Control Centre</span><b>Scan QR</b><span style="font-size:.8em;color:#526075">Opens the scanner</span></div><div class="wd"><span class="h">Spotlight</span><b>GitHub</b><span style="font-size:.8em;color:#526075">AuthKey account</span></div></div>`]]},
+10:{b:[["top","Apple Watch"],["raw",`<div class="watch"><span>GitHub</span><b>482 913</b><span>◔ 18 s</span></div>`],["tg",[["GitHub","alexdev",1],["Google","alex@gmail.com",1],["Coinbase","Keep on phone only",0]]],["mt"],["btn","Codes on Apple Watch","dark",1]]},
+11:{b:[["top","Codes",{big:1,act:"＋"}],["raw",`<div class="fld" style="border-radius:.8em">Search</div>`],["code","G","g","Google","alex@gmail.com","319 044",.12,"827 551"],["code","G","gh","GitHub","alexdev","482 913",.12,"065 270"],["code","M","ms","Microsoft","alex@outlook.com","710 386",.12,"594 118"],["nt","Next code appears in the last 5 seconds"],["tabs",0]]},
+12:{b:[["top","GitHub"],["code","G","gh","GitHub","alexdev","482 913",.7],["sec","Recovery codes · 7 of 10 left"],["raw",`<div class="lst" style="padding:.8em;display:grid;grid-template-columns:1fr 1fr;gap:.4em .8em" ><span class="mono">a3f9-k2m8</span><span class="mono" style="text-decoration:line-through;color:#94A3B8">b7q1-x9d4</span><span class="mono">c5n2-p8w6</span><span class="mono">d1r7-t4z3</span><span class="mono" style="text-decoration:line-through;color:#94A3B8">e6y2-h5j9</span><span class="mono">f8u3-v2b7</span></div>`],["al","blue","Tap a code to mark it used","Each code works once. They’re included in your backups."],["rows",[["!","#B45309","3 accounts have no recovery codes","Google, Coinbase, Discord","Add"]]]]},
+13:{b:[["top","Codes",{big:1,act:"＋"}],["al","amber","Last backup: 41 days ago","5 accounts were added since. Back up now to keep them safe."],["raw",`<div style="display:flex;gap:.6em"><div class="btn" style="flex:1;padding:.7em">Back up now</div><div class="btn sec" style="flex:1;padding:.7em">Later</div></div>`],["code","G","g","Google","alex@gmail.com","319 044",.6],["code","G","gh","GitHub","alexdev","482 913",.6],["code","D","db","Dropbox","alex@mail.com","205 718",.6],["tabs",0]]},
+14:{b:[["top","Emergency kit"],["raw",`<div class="doc"><h4>AuthKey Emergency Kit</h4><span style="color:#64748B">Printed 9 Dec 2026 · keep somewhere safe</span><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><b style="margin-top:.4em">1. Restore your codes</b><div class="ln" style="width:85%"></div><b>2. Backup password hint</b><div class="ln" style="width:50%"></div><b>3. Recovery codes</b><div class="cds"><span>GitHub a3f9-k2m8</span><span>Google 8841 2290</span><span>GitHub c5n2-p8w6</span><span>Google 1157 6634</span></div></div>`],["tg",[["Include recovery codes","",1],["Include backup hint","",1]]],["mt"],["btn","Create PDF","",1]]},
+15:{b:[["top","I lost my phone"],["al","blue","Stay calm. Your codes can come back.","Follow these steps on your new phone."],["st",[["done","Install AuthKey","On your new phone"],["now","Restore from Cloud Backup","Sign in with Apple or email"],["","No backup? Use recovery codes","From your Emergency kit"],["","Sign out the old phone","Google, Apple ID, banks"]]],["mt"],["btn","Restore from cloud"],["btn","Contact support","sec"]]},
+16:{b:[["top","Codes don’t work?"],["raw",`<div class="stat" style="align-items:center;text-align:center"><span>Your phone’s clock is off by</span><b style="color:#DC2626">47 seconds</b><span>Codes change every 30 seconds, so sites reject them.</span></div>`],["st",[["","Open Settings › General › Date & Time"],["","Turn on “Set Automatically”"],["","Come back and try the code again"]]],["mt"],["btn","Open Settings"],["btn","Check again","sec"]]},
+17:{b:[["top","Import accounts"],["sec","Choose where they are now"],["rows",[["G","g","Google Authenticator","QR transfer · available today","✓","green"],["2","#EC1C24","2FAS","Export file (.2fas)","Choose"],["A","#005E9D","Aegis","Export file (.json)","Choose"],["B","#175DDC","Bitwarden","Export file (.json)","Choose"],["K","bl","AuthKey backup","Encrypted file","Choose"]]],["al","blue","Found 14 accounts in aegis-export.json","12 new · 2 already in AuthKey"],["mt"],["btn","Import 12 accounts"]]},
+18:{b:[["top","Codes",{big:1,act:"＋"}],["raw",`<div style="display:flex;gap:.4em;flex-wrap:wrap"><span class="pill solid">All 18</span><span class="pill">Work 6</span><span class="pill">Personal 8</span><span class="pill">Finance 4</span></div>`],["sec","Work"],["code","G","gh","GitHub","alexdev","482 913",.6],["code","M","ms","Microsoft","alex@company.com","710 386",.6],["code","S","#4A154B","Slack","acme-team","118 402",.6],["tabs",0]]},
+19:{b:[["top","Activity"],["tg",[["Weekly security report","Monday 9:00",1]]],["sec","This week · stored on this phone"],["rows",[["!","#DC2626","3 failed Face ID attempts","Today · 08:12"],["↓","#B45309","Accounts exported","Yesterday · 5 accounts"],["＋","#10B981","GitHub code added","Fri · via QR scan"],["✓","bl","Netflix password changed","Thu · score 66 → 72"]]],["mt"],["btn","Keep full history","dark",1]]},
+20:{b:[["top","New item"],["sec","What do you want to save?"],["rows",[["⚿","bl","Login","Website, username, password"],["▭","#10B981","Card","Number, expiry, PIN","PRO","amber"],["◉","#8B5CF6","Wi-Fi","Network name and password","PRO","amber"],["✎","#F59E0B","Secure note","Private text","PRO","amber"]]],["raw",`<div class="lst" style="padding:1em;background:linear-gradient(135deg,#1E3A8A,#1A73E8);color:#fff;border:0"><span style="font-size:.8em;opacity:.8">Visa · Personal</span><div class="mono" style="font-size:1.2em;margin:.6em 0">•••• •••• •••• 4821</div><span style="font-size:.8em">ALEX G · 09/29</span></div>`],["mt"],["btn","Unlock with Pro","dark",1]]},
+21:{b:[["raw",`<div class="web" style="margin-top:2em"><div class="url">🔒 github.com</div><b>Sign in to GitHub</b><div class="fld">Username or email</div><div class="fld">Password</div></div>`],["raw",`<div class="lst" style="padding:1.2em;text-align:center;display:flex;flex-direction:column;gap:.6em;box-shadow:0 -.5em 2em rgba(15,23,42,.15);margin-top:auto;margin-bottom:2em"><b style="font-size:1.1em">Sign in with a passkey?</b><span style="font-size:.85em;color:#526075">alexdev · saved in AuthKey</span><div class="btn">Continue with Face ID</div><span style="font-size:.8em;color:#64748B">Other options</span></div>`]]},
+22:{b:[["raw",`<div style="margin:1.6em auto 0;width:4em;height:4em;border-radius:50%;background:#D1FAE5;color:#047857;display:grid;place-items:center;font-size:1.8em;font-weight:800">✓</div>`],["raw",`<div style="text-align:center"><b style="font-size:1.4em">First fix done!</b><p style="color:#526075;margin-top:.4em;font-size:.9em">Your score went from 72 to 84.</p></div>`],["rows",[["✓","#10B981","Fix every issue in one go",""],["✓","#10B981","Cloud backup & sync",""],["✓","#10B981","Unlimited accounts, no ads",""]]],["st",[["done","Today: full access"],["","Day 5: reminder before you pay"],["","Day 7: trial ends, cancel anytime"]]],["mt"],["btn","Start free trial"],["nt","Then [YOUR PRICE] / year · Not now"]]},
+23:{b:[["top","Backup"],["al","green","Backup saved","18 accounts are safe in your encrypted file."],["raw",`<div class="lst" style="padding:1.2em;text-align:center;display:flex;flex-direction:column;gap:.5em;margin-top:1em;box-shadow:0 1em 2em rgba(15,23,42,.18)"><b>Enjoying AuthKey?</b><span style="font-size:.85em;color:#526075">Tap a star to rate it on the App Store.</span><div style="font-size:1.7em;color:#F59E0B;letter-spacing:.1em">★★★★★</div><div style="display:flex;border-top:1px solid #E2E8F0;margin:0 -1.2em -1.2em"><span style="flex:1;padding:.8em;color:#1A73E8">Not Now</span></div></div>`],["nt","Apple’s own window · max 3 times a year"]]},
+24:{b:[["raw",`<div style="text-align:center;margin-top:1.4em"><b style="font-size:1.4em">Welcome back, Alex</b><p style="color:#526075;margin-top:.4em;font-size:.9em">Your 18 accounts are still here.</p></div>`],["rows",[["⟳","#DC2626","Cloud sync is paused","Since your Pro ended"],["10","#B45309","Free limit: 10 accounts","You have 18"]]],["raw",`<div class="stat" style="text-align:center;align-items:center;background:#E8F0FE;border-color:#1A73E8"><span>Returning-member price</span><b>[WIN-BACK PRICE]</b><span>first year</span></div>`],["mt"],["btn","Come back to Pro"],["nt","Price set in App Store Connect"]]},
+25:{b:[["top","Security",{big:1}],["raw",`<div class="lst" style="padding:1em;background:#101828;color:#fff;border:0;display:flex;flex-direction:column;gap:.4em"><span style="font-size:.75em;color:#7FB0FF;font-weight:700">WORLD PASSWORD DAY · 6 MAY</span><b style="font-size:1.2em">7-day security check-up</b><span style="font-size:.85em;opacity:.8">One small fix a day</span><div class="pb" style="background:#334155"><i style="width:43%"></i></div><span style="font-size:.8em">Day 3 of 7</span></div>`],["st",[["done","Day 1 · Turn on Face ID lock"],["done","Day 2 · Fix one reused password"],["now","Day 3 · Add 2FA to one site"],["","Day 4 · Save recovery codes"]]],["tabs",2]]}
+};
+const screen=n=>{const s=SCR[n];return `<div class="scr" aria-hidden="true"><div class="si ${s.dark?"dark":""}">${s.b.map(([k,...a])=>B[k](...a)).join("")}</div></div>`};
+
+/* ---------- Page ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pro=n=>/PRO|Premium/.test(S[n].plan);
+document.getElementById('tP1').textContent=Object.keys(S).filter(n=>S[n].p==="P1").length;
+document.getElementById('tFree').textContent=Object.keys(S).filter(n=>/^Free/.test(S[n].plan)).length;
+document.getElementById('links').innerHTML=T.map(t=>`<a href="#${t.id}">${esc(t.t)}</a>`).join('');
+const phoneBtn=n=>`<button class="phone" type="button" data-n="${n}" aria-label="Open the ${esc(S[n].t)} screen larger">${screen(n)}</button>`;
+document.getElementById('fan').innerHTML=[3,1,7].map(phoneBtn).join('');
+const card=n=>{const s=S[n],x=X[n];return `<article class="feat" id="n${n}" data-n="${n}">
+${phoneBtn(n)}
+<div><div class="tags"><span class="tag n">N${n}</span><span class="tag ${s.p.toLowerCase()}">${s.p}</span><span class="tag">${esc(s.plan==="—"?"Business screen":s.plan)}</span><span class="tag">~${s.days} dev days</span></div>
+<h2>${esc(s.t)}</h2><p class="sees">${esc(s.what)}</p>
+<div class="trio"><div class="box"><h3><span class="dot">1</span>Benefit for users</h3><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+<div class="box hot"><h3><span class="dot">2</span>Why it attracts users</h3><p>${esc(x.a)}</p></div>
+<div class="box"><h3><span class="dot">3</span>Benefit for AuthKey</h3><p>${esc(x.z)}</p></div></div>
+<div class="path"><div><span class="k">Where in the app</span>${esc(s.w)}</div><div><span class="k">How users get there</span>${esc(s.h)}</div><div><span class="k">What changes from today</span>${esc(s.c)}</div></div>
+<div class="foot"><p><b>Proof:</b> ${esc(s.ev)}</p><p><b>Measure:</b> ${esc(x.m)}</p><p><b>Like:</b> ${esc(s.like)} · <b>Dev note:</b> ${esc(s.dev)}</p></div></div></article>`};
+document.getElementById('doc').innerHTML=T.map(t=>`<section class="band theme" id="${t.id}"><div class="wrap"><header><h2>${esc(t.t)}</h2><p>${esc(t.d)} · ${t.n.length} screens</p></header>${t.n.map(card).join('')}</div></section>`).join('');
+let mode="all";
+const apply=()=>{const q=document.getElementById('find').value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.feat').forEach(a=>{const n=+a.dataset.n,s=S[n];const okM=mode==="all"||(mode==="P1"&&s.p==="P1")||(mode==="pro"&&pro(n));const okQ=!q||a.textContent.toLowerCase().includes(q);a.hidden=!(okM&&okQ);if(!a.hidden)shown++;});
+ document.querySelectorAll('.theme').forEach(t=>t.hidden=!t.querySelector('.feat:not([hidden])'));
+ document.getElementById('empty').style.display=shown?'none':'block';};
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;mode=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));apply();});
+document.getElementById('find').addEventListener('input',apply);
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const b=e.target.closest('button.phone[data-n]');if(b){const n=b.dataset.n;const p=document.getElementById('lbPhone');p.innerHTML=screen(n);p.setAttribute('aria-label',S[n].t+' screen');lb.showModal();return;}
+ if(e.target.closest('.close')||e.target===lb)lb.close();});
+}
+</script>
+</body>
+</html>
